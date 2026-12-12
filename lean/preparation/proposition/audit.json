@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value at the origin is handled by the true branch of the initial condition. The remaining integer positions, including negative ones, all take the false branch.",
+      "clause": "coin-space-and-localization",
+      "conclusion": "For each admissible coin vector the existential walk has the exact localized initial condition. The same witness is used in the recurrence and the limiting law.",
+      "definitions": "Finite subsets of the nonnegative integers index the orthonormal Bernoulli basis. Taking its coefficients identifies the coin space with the complex square summable space in the Lean let binding.",
+      "dependencies": "Section Two, equations six and seven, identifies the complex coin space and its basis. Section Three and equation fifty three specify the origin localized initial state.",
+      "hypotheses": "The norm one hypothesis provides a normalized pure coin state. The spatial initial value is the coin vector at zero and the zero vector at every other integer.",
+      "nonvacuity": "The unit basis vector indexed by the empty set is admissible. The recurrence also starts from arbitrary unit square summable vectors with infinitely many nonzero coefficients.",
+      "quantifiers": "The outer quantifier ranges over each fixed unit vector in the entire complex coin space, and the localized initial value is specified at every integer position.",
+      "scope_and_credit": "The conjecture in the 2018 conclusion uses general localized states of the specified walk. Theorem Twenty One gives the earlier two component case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule applies from time zero and at every integer position. The initial localization and one step shifts force the position support into the integer interval from minus the time to the time.",
+      "clause": "coordinate-flip-and-walk-step",
+      "conclusion": "The successor coefficient is the right contribution from the position one less than the destination plus the left contribution from the position one greater. Both identity signs agree with the source.",
+      "definitions": "Creation and annihilation have complementary basis actions, so their sum takes the coefficient at the symmetric difference with the singleton indexed by the current time.",
+      "dependencies": "Section Two, Lemmas One, Two and Five, gives the coin operators. Section Three, Definition Six and equation sixteen, gives the step. Equality at all basis coordinates determines each coin vector.",
+      "hypotheses": "The right operator is half the sum of the flip and identity. The left operator is half the flip minus half the identity. Each acts on the coin value at the position shown in the source.",
+      "nonvacuity": "Both coordinate operations are bounded on the coin space, and natural recursion determines each next state uniquely from the localized initial condition.",
+      "quantifiers": "The step is imposed for every natural time, every integer position and every finite subset indexing a coin coefficient. Each coordinate uses the same walk witness.",
+      "scope_and_credit": "The recursion follows the Wang and Ye model as stated by Wang, Wang, Tang and Ren. The Fourier comparison in Section Six describes the same model and a separate conventional walk.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For every positive time the real square root is positive. At time zero Lean extends the formula by placing unit mass at zero through its total division convention, which leaves the limit at infinity intact.",
+      "clause": "diffusively-scaled-position-law",
+      "conclusion": "The closed interval of integers captures the full position law. The nonnegative scalar in Lean is the squared norm in the manuscript and the atoms are the scaled real positions.",
+      "definitions": "The atomic measure assigns the squared norm of the coin amplitude at each position to the point obtained by dividing that position by the square root of time.",
+      "dependencies": "Section Three specifies the position probabilities. The proof of Theorem Twenty, equations sixty four and sixty seven, identifies the positive time scaling of the position distribution in the special case.",
+      "hypotheses": "The measure uses the same walk as the first two conjuncts. Its initial coin vector has norm one, its initial position is zero, and the step moves by one integer in either direction.",
+      "nonvacuity": "The paper identifies the squared position norms as probabilities. The fixed upstream walk mass result gives total mass one at each time for every unit coin vector.",
+      "quantifiers": "Each fixed unit initial coin vector determines one measure per time. The displayed law uses positive time and sums over all integer positions capable of carrying mass.",
+      "scope_and_credit": "Theorem Twenty One and the classical walk comparison fix the diffusion scale and the standard Gaussian. The target takes the scaled position law as its object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing the law at the single initial time does not affect convergence at infinity. The arbitrary fixed unit vector includes the two component vectors already covered in the original paper.",
+      "clause": "standard-gaussian-weak-limit",
+      "conclusion": "The integral against the time indexed law tends to the integral against the standard Gaussian. This proves the same limit distribution as for the classical simple symmetric random walk.",
+      "definitions": "A probability law on the real line converges weakly if the integrals of all bounded continuous real functions converge. The target measure is the Gaussian of mean zero and variance one.",
+      "dependencies": "The original conjecture is stated in Section Six, and the normalization is located by the corresponding result of Theorem Twenty One. The formal target uses Mathlib measures, integrals and bounded continuous functions.",
+      "hypotheses": "The normalization, the initial condition and the evolution specified above apply to the same walk. The test function is bounded and continuous, which makes its integral finite against these probability laws.",
+      "nonvacuity": "The target gives the limit of the uniquely specified walk for every unit coin vector. Bounded continuous real functions distinguish probability laws on the real line.",
+      "quantifiers": "The limit assertion starts with an arbitrary fixed unit initial coin vector and is quantified over every bounded continuous real function on the real line, with time tending to infinity.",
+      "scope_and_credit": "Wang, Wang, Tang and Ren proposed the full position limit conjecture. The fixed Trureturing declaration proves that full direction and the earlier paper identifies the limit in the two component case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36c32bf55cf1e5274b46f911014973bf30ffa25ba332f4fc3082bb779b6fe9b9",
+  "repository": "lean4human/L4H-20261212-182620-DEB5-LocalizedQuantumBernoulliWalkHasStandardGaussianLimit",
+  "reviewer_operation": "site-review-5SCJv-Aou-XRJcXbxEiNwgjYFbVoPtIiWxdyghh3p0Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Six first asks for existence of a limiting distribution for general localized initial states and then specifies the classical limit in the very same paragraph. The frozen proposition takes the latter as its conclusion, thereby also supplying existence. Its coin space, unit norm condition and spatial localization follow Sections Two and Three and Theorem Nineteen. Its coordinate step preserves the right and left operator signs and integer neighbors. The scaled position law of Section Five uses the square root of time and the limit is the standard Gaussian. The bounded continuous tests express the requested weak convergence. The Theorem Twenty One two component case supplies earlier evidence and the fixed Trureturing result covers the full unit sphere.",
+  "source_digest": "5adeed4690e9675db69e1cbd148a13e4e0ce5ee3a53c851dc660bf8239a6548a",
+  "target_id": "proposition"
+}

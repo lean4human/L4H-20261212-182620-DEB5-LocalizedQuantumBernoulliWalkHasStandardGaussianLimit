@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the quantum Bernoulli noise walk on the integer line. Its coin space in the paper is the complex Hilbert space $h$ of square-integrable Bernoulli functionals. Write $\\Gamma=\\{\\sigma\\subseteq\\mathbb N : \\sigma\\text{ is finite}\\}$, where $\\mathbb N=\\{0,1,2,\\ldots\\}$. The orthonormal basis $(Z_\\sigma)_{\\sigma\\in\\Gamma}$ identifies $h$ isometrically with $H=\\ell^2(\\Gamma;\\mathbb C)$. The position-and-coin state space is $\\ell^2(\\mathbb Z;H)$.\n\nFor each $k\\in\\mathbb N$, creation adds $k$ to a basis index if it is absent, and annihilation removes $k$ if it is present. Each operator gives zero in the other case. Their sum is the coordinate flip $T_k$, given by $(T_k v)(\\sigma)=v(\\sigma\\mathbin{\\triangle}\\{k\\})$, where $\\triangle$ denotes symmetric difference. With $I$ the identity on $H$, set\n$$\n R_k=\\tfrac12(T_k+I),\\qquad L_k=\\tfrac12(T_k-I).\n$$\n\nFix any $\\varphi\\in H$ with $\\|\\varphi\\|=1$. Take the initial state localized at the origin, with $\\Phi_0(0)=\\varphi$ and $\\Phi_0(x)=0$ for $x\\ne0$. For $n\\ge0$ and $x\\in\\mathbb Z$, evolve by",
+      "id": "coin-space-and-localization",
+      "lean_fragment": "  let Coin := lp (fun _ : Finset ℕ => ℂ) (2 : ENNReal)\n  ∀ φ : Coin, ‖φ‖ = 1 →\n    ∃ Φ : ℕ → ℤ → Coin,\n      (∀ x : ℤ, Φ 0 x = if x = 0 then φ else 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k\\in\\mathbb N$, creation adds $k$ to a basis index if it is absent, and annihilation removes $k$ if it is present. Each operator gives zero in the other case. Their sum is the coordinate flip $T_k$, given by $(T_k v)(\\sigma)=v(\\sigma\\mathbin{\\triangle}\\{k\\})$, where $\\triangle$ denotes symmetric difference. With $I$ the identity on $H$, set\n$$\n R_k=\\tfrac12(T_k+I),\\qquad L_k=\\tfrac12(T_k-I).\n$$\n\nFix any $\\varphi\\in H$ with $\\|\\varphi\\|=1$. Take the initial state localized at the origin, with $\\Phi_0(0)=\\varphi$ and $\\Phi_0(x)=0$ for $x\\ne0$. For $n\\ge0$ and $x\\in\\mathbb Z$, evolve by\n$$\n \\Phi_{n+1}(x)=R_n\\Phi_n(x-1)+L_n\\Phi_n(x+1).\n$$",
+      "id": "coordinate-flip-and-walk-step",
+      "lean_fragment": "      (∀ (n : ℕ) (x : ℤ) (σ : Finset ℕ),\n        Φ (n + 1) x σ =\n          (1 / 2 : ℂ) * (Φ n (x - 1) (symmDiff σ {n}) + Φ n (x - 1) σ) +\n          (1 / 2 : ℂ) * (Φ n (x + 1) (symmDiff σ {n}) - Φ n (x + 1) σ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed unit coin vector $\\varphi$, prove the conjecture that the position $X_n$ divided by $\\sqrt n$ converges in distribution to the standard Gaussian law $\\gamma=\\mathcal N(0,1)$, as for the classical simple symmetric random walk. Equivalently, let $\\delta_a$ be the unit point mass at $a$, and for $n\\ge1$ put\n$$\n \\mu_n^\\varphi=\\sum_{x=-n}^{n}\\|\\Phi_n(x)\\|^2\\,\\delta_{x/\\sqrt n}.\n$$",
+      "id": "diffusively-scaled-position-law",
+      "lean_fragment": "      (let μ : ℕ → Measure ℝ := fun n =>\n        ∑ x ∈ Finset.Icc (-(n : ℤ)) n,\n          ENNReal.ofReal (‖Φ n x‖ ^ 2) • Measure.dirac ((x : ℝ) / Real.sqrt n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed unit coin vector $\\varphi$, prove the conjecture that the position $X_n$ divided by $\\sqrt n$ converges in distribution to the standard Gaussian law $\\gamma=\\mathcal N(0,1)$, as for the classical simple symmetric random walk. Equivalently, let $\\delta_a$ be the unit point mass at $a$, and for $n\\ge1$ put\n$$\n \\mu_n^\\varphi=\\sum_{x=-n}^{n}\\|\\Phi_n(x)\\|^2\\,\\delta_{x/\\sqrt n}.\n$$\nProve that every bounded continuous function $f\\colon\\mathbb R\\to\\mathbb R$ satisfies\n$$\n \\lim_{n\\to\\infty}\\int_{\\mathbb R} f(y)\\,d\\mu_n^\\varphi(y)\n =\\int_{\\mathbb R} f(y)\\,d\\gamma(y).\n$$",
+      "id": "standard-gaussian-weak-limit",
+      "lean_fragment": "       ∀ f : ℝ →ᵇ ℝ,\n         Filter.Tendsto (fun n : ℕ => ∫ y, f y ∂(μ n)) Filter.atTop\n           (𝓝 (∫ y, f y ∂(ProbabilityTheory.gaussianReal 0 1))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df78c70cf3ec23b136d7dd9b48bedbe5c46ea1cf",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states that for any fixed unit coin vector at the origin, the position divided by the square root of elapsed time converges weakly to the standard Gaussian law with mean zero and variance one. It expresses weak convergence through integrals of all bounded continuous real functions.",
+      "credit": "Caishi Wang, Ce Wang, Yuling Tang and Suling Ren posed the conjecture in the conclusion of their 2018 paper and established the two component case using the identification of the spectral law with the scaled position law. Trureturing formalized the position limit for the entire unit sphere.",
+      "motivation": "The paper obtained a diffusive Gaussian limit for localized states whose coin vector lies in a particular two dimensional subspace. It asks whether the same classical limit holds for every unit coin vector in the infinite dimensional quantum Bernoulli noise model.",
+      "statement": "For every fixed unit coin vector $\\varphi$, prove the conjecture that the position $X_n$ divided by $\\sqrt n$ converges in distribution to the standard Gaussian law $\\gamma=\\mathcal N(0,1)$, as for the classical simple symmetric random walk. Equivalently, let $\\delta_a$ be the unit point mass at $a$, and for $n\\ge1$ put\n$$\n \\mu_n^\\varphi=\\sum_{x=-n}^{n}\\|\\Phi_n(x)\\|^2\\,\\delta_{x/\\sqrt n}.\n$$\nProve that every bounded continuous function $f\\colon\\mathbb R\\to\\mathbb R$ satisfies\n$$\n \\lim_{n\\to\\infty}\\int_{\\mathbb R} f(y)\\,d\\mu_n^\\varphi(y)\n =\\int_{\\mathbb R} f(y)\\,d\\gamma(y).\n$$",
+      "title": "Standard Gaussian limit for every localized quantum Bernoulli noise walk"
+    },
+    "zh": {
+      "contribution": "命题对每个固定在原点的单位硬币向量断言，位置除以时间步数的平方根后，分布弱收敛到均值为零且方差为一的标准高斯分布。弱收敛以所有有界连续实函数的积分收敛来表达。",
+      "credit": "Caishi Wang、Ce Wang、Yuling Tang 和 Suling Ren 在二零一八年的论文结语提出猜想，并借助谱测度与缩放位置分布的对应建立了双分量初态的特例。Trureturing 形式化证明了整个单位球面上的位置极限。",
+      "motivation": "原论文在一个特定的二维子空间内证明了局域初态的扩散尺度高斯极限，并询问在无限维量子伯努利噪声模型中，对任意单位硬币向量是否都能得到相同的经典极限。",
+      "statement": "证明如下猜想。对每个固定的单位硬币向量 $\\varphi$，位置 $X_n$ 除以 $\\sqrt n$ 后的分布，像经典简单对称随机游走一样，弱收敛到标准高斯分布 $\\gamma=\\mathcal N(0,1)$。等价地，记 $\\delta_a$ 为 $a$ 处的单位点质量，对 $n\\ge1$ 定义\n$$\n \\mu_n^\\varphi=\\sum_{x=-n}^{n}\\|\\Phi_n(x)\\|^2\\,\\delta_{x/\\sqrt n}.\n$$\n证明对每个有界连续函数 $f\\colon\\mathbb R\\to\\mathbb R$，均有\n$$\n \\lim_{n\\to\\infty}\\int_{\\mathbb R} f(y)\\,d\\mu_n^\\varphi(y)\n =\\int_{\\mathbb R} f(y)\\,d\\gamma(y).\n$$",
+      "title": "任意局域初态下量子伯努利噪声游走的标准高斯极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-182620-DEB5-LocalizedQuantumBernoulliWalkHasStandardGaussianLimit",
+  "review_scope": {
+    "boundary_cases": "The localized walk starts at time zero. Scaling in the paper uses positive time. The total division at zero in the Lean measure extension assigns the initial unit mass to the origin.",
+    "correspondence": {
+      "conclusion": "The position law at the diffusive scale converges to the standard Gaussian in the sense of every bounded continuous real test function.",
+      "correspondence": "Each coin coefficient obeys the signed recurrence, fixing a unique localized walk. The scaled law is the sum of the squared amplitudes times the point masses at the real scaled positions.",
+      "definitions": "Orthonormal basis coordinates identify the coin space with complex square summable families indexed by finite subsets of the nonnegative integers. The creation and annihilation sum is the corresponding coordinate flip.",
+      "hypotheses": "Every fixed unit coin vector is placed at the origin, with zero amplitude at all other positions. The evolution uses the two signed operators of Lemma Five and the neighbors of equation sixteen.",
+      "reviewer": "site-review-5SCJv-Aou-XRJcXbxEiNwgjYFbVoPtIiWxdyghh3p0Q",
+      "scope": "The target formalizes the full qualitative position limit in Section Six for the fixed quantum Bernoulli noise model. Its quantifiers cover each fixed unit coin vector and each fixed test function.",
+      "source_statement": "Wang, Wang, Tang and Ren, Section Six on printed page eight, ask whether the quantum Bernoulli noise walk has the same limiting position distribution as the classical random walk for a general localized initial state."
+    },
+    "dependencies": "The formulation uses the basis identification and walk definition of Sections Two and Three, the normalization of Section Five and Mathlib definitions of square summable families, probability laws and weak convergence.",
+    "domains": "Time and operator indices are nonnegative integers, position indices are integers, coin scalars are complex numbers and normalized positions and test function values are real.",
+    "nonvacuity": "The empty set basis vector is one permitted initial coin state. Recursion gives a unique walk for each unit vector, including vectors with infinitely many nonzero coefficients.",
+    "preparer": "site-publication-df78c70cf3ec23b136d7dd9b48bedbe5c46ea1cf",
+    "reviewer": "site-review-5SCJv-Aou-XRJcXbxEiNwgjYFbVoPtIiWxdyghh3p0Q",
+    "source_sha256": "5adeed4690e9675db69e1cbd148a13e4e0ce5ee3a53c851dc660bf8239a6548a",
+    "target_digest": "4360e2db7e24d62e059ea1cf671fb4e09c8d5256644deef0f1b5986c428cbf39"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Caishi Wang",
+      "Ce Wang",
+      "Yuling Tang",
+      "Suling Ren"
+    ],
+    "locator": "Section Six, Conclusion Remarks, printed page eight, paragraph beginning “As shown in Theorem Twenty-One”.",
+    "path": "README.md",
+    "prior_credit": "Wang, Wang, Tang and Ren established the two-component case in Theorem Twenty-One, with the position law identified in the proof of Theorem Twenty. Trureturing formalized the Gaussian position limit for every unit localized coin state.",
+    "revision": "df78c70cf3ec23b136d7dd9b48bedbe5c46ea1cf",
+    "sha256": "5adeed4690e9675db69e1cbd148a13e4e0ce5ee3a53c851dc660bf8239a6548a"
+  },
+  "source_digest": "5adeed4690e9675db69e1cbd148a13e4e0ce5ee3a53c851dc660bf8239a6548a",
+  "sources": {
+    "README.md": {
+      "sha256": "5adeed4690e9675db69e1cbd148a13e4e0ce5ee3a53c851dc660bf8239a6548a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped BigOperators BoundedContinuousFunction Topology\n\ndef wishpool_target_prop : Prop :=\n  let Coin := lp (fun _ : Finset ℕ => ℂ) (2 : ENNReal)\n  ∀ φ : Coin, ‖φ‖ = 1 →\n    ∃ Φ : ℕ → ℤ → Coin,\n      (∀ x : ℤ, Φ 0 x = if x = 0 then φ else 0) ∧\n      (∀ (n : ℕ) (x : ℤ) (σ : Finset ℕ),\n        Φ (n + 1) x σ =\n          (1 / 2 : ℂ) * (Φ n (x - 1) (symmDiff σ {n}) + Φ n (x - 1) σ) +\n          (1 / 2 : ℂ) * (Φ n (x + 1) (symmDiff σ {n}) - Φ n (x + 1) σ)) ∧\n      (let μ : ℕ → Measure ℝ := fun n =>\n        ∑ x ∈ Finset.Icc (-(n : ℤ)) n,\n          ENNReal.ofReal (‖Φ n x‖ ^ 2) • Measure.dirac ((x : ℝ) / Real.sqrt n)\n       ∀ f : ℝ →ᵇ ℝ,\n         Filter.Tendsto (fun n : ℕ => ∫ y, f y ∂(μ n)) Filter.atTop\n           (𝓝 (∫ y, f y ∂(ProbabilityTheory.gaussianReal 0 1))))\n",
+    "state": "preparing",
+    "target_digest": "4360e2db7e24d62e059ea1cf671fb4e09c8d5256644deef0f1b5986c428cbf39"
+  },
+  "target_id": "proposition"
+}
