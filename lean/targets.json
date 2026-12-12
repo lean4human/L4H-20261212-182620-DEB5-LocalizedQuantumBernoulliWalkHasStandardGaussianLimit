@@ -24,6 +24,30 @@
           "value": "该猜想将经典随机游走的扩散极限推广到无限维量子币空间中的每个单位局域初态。"
         }
       },
+      "review": {
+        "boundary_cases": "The localized walk starts at time zero. Scaling in the paper uses positive time. The total division at zero in the Lean measure extension assigns the initial unit mass to the origin.",
+        "correspondence": {
+          "conclusion": "The position law at the diffusive scale converges to the standard Gaussian in the sense of every bounded continuous real test function.",
+          "correspondence": "Each coin coefficient obeys the signed recurrence, fixing a unique localized walk. The scaled law is the sum of the squared amplitudes times the point masses at the real scaled positions.",
+          "definitions": "Orthonormal basis coordinates identify the coin space with complex square summable families indexed by finite subsets of the nonnegative integers. The creation and annihilation sum is the corresponding coordinate flip.",
+          "hypotheses": "Every fixed unit coin vector is placed at the origin, with zero amplitude at all other positions. The evolution uses the two signed operators of Lemma Five and the neighbors of equation sixteen.",
+          "reviewer": "site-review-5SCJv-Aou-XRJcXbxEiNwgjYFbVoPtIiWxdyghh3p0Q",
+          "scope": "The target formalizes the full qualitative position limit in Section Six for the fixed quantum Bernoulli noise model. Its quantifiers cover each fixed unit coin vector and each fixed test function.",
+          "source_statement": "Wang, Wang, Tang and Ren, Section Six on printed page eight, ask whether the quantum Bernoulli noise walk has the same limiting position distribution as the classical random walk for a general localized initial state."
+        },
+        "dependencies": "The formulation uses the basis identification and walk definition of Sections Two and Three, the normalization of Section Five and Mathlib definitions of square summable families, probability laws and weak convergence.",
+        "domains": "Time and operator indices are nonnegative integers, position indices are integers, coin scalars are complex numbers and normalized positions and test function values are real.",
+        "evidence": {
+          "audit_sha256": "c922d526d1352e306c9fec867d2b736b2a2aa7534c2ba30c7f0a9b0e425c2f55",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36c32bf55cf1e5274b46f911014973bf30ffa25ba332f4fc3082bb779b6fe9b9"
+        },
+        "nonvacuity": "The empty set basis vector is one permitted initial coin state. Recursion gives a unique walk for each unit vector, including vectors with infinitely many nonzero coefficients.",
+        "preparer": "site-publication-df78c70cf3ec23b136d7dd9b48bedbe5c46ea1cf",
+        "reviewer": "site-review-5SCJv-Aou-XRJcXbxEiNwgjYFbVoPtIiWxdyghh3p0Q",
+        "source_sha256": "5adeed4690e9675db69e1cbd148a13e4e0ce5ee3a53c851dc660bf8239a6548a",
+        "target_digest": "4360e2db7e24d62e059ea1cf671fb4e09c8d5256644deef0f1b5986c428cbf39"
+      },
       "source": {
         "authors": [
           "Caishi Wang",
@@ -37,7 +61,7 @@
         "revision": "df78c70cf3ec23b136d7dd9b48bedbe5c46ea1cf",
         "sha256": "5adeed4690e9675db69e1cbd148a13e4e0ce5ee3a53c851dc660bf8239a6548a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4360e2db7e24d62e059ea1cf671fb4e09c8d5256644deef0f1b5986c428cbf39"
     }
   }
