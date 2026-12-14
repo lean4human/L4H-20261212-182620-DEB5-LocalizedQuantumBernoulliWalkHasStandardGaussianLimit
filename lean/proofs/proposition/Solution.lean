@@ -5,11 +5,10 @@ import D5.S3.Quantum.Dynamics.BernoulliNoiseWalkGaussianLimit
 open D5.S3.Observer.Approximation.ReadoutUpdateCommutatorFactorization
 open D5.S3.Quantum.Dynamics.BernoulliNoiseWalkGaussianLimit
 
-noncomputable section
+@[reducible]
+private noncomputable def BernoulliCoin := ObserverHilbertSpace (Finset ℕ)
 
-private abbrev BernoulliCoin := ObserverHilbertSpace (Finset ℕ)
-
-private def bernoulliMask (s : Set (Finset ℕ)) : BernoulliCoin →L[ℂ] BernoulliCoin := by
+private noncomputable def bernoulliMask (s : Set (Finset ℕ)) : BernoulliCoin →L[ℂ] BernoulliCoin := by
   classical
   exact diagonalOperator
     ⟨s.indicator (fun _ => (1 : ℂ)),
@@ -23,7 +22,8 @@ private theorem bernoulliMask_apply (s : Set (Finset ℕ)) (φ : BernoulliCoin)
   simpa only [one_mul] using
     (Set.indicator_mul_left (i := σ) s (fun _ => (1 : ℂ)) φ).symm
 
-private abbrev bernoulliFlip (k : ℕ) : BernoulliCoin →L[ℂ] BernoulliCoin :=
+@[reducible]
+private noncomputable def bernoulliFlip (k : ℕ) : BernoulliCoin →L[ℂ] BernoulliCoin :=
   ((updateLinearIsometryEquiv
     ((symmDiff_left_involutive ({k} : Finset ℕ)).toPerm _)).toLinearIsometry).toContinuousLinearMap
 
