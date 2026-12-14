@@ -5,6 +5,8 @@ import D5.S3.Quantum.Dynamics.BernoulliNoiseWalkGaussianLimit
 open D5.S3.Observer.Approximation.ReadoutUpdateCommutatorFactorization
 open D5.S3.Quantum.Dynamics.BernoulliNoiseWalkGaussianLimit
 
+noncomputable section
+
 private abbrev BernoulliCoin := ObserverHilbertSpace (Finset ℕ)
 
 private def bernoulliMask (s : Set (Finset ℕ)) : BernoulliCoin →L[ℂ] BernoulliCoin := by
@@ -25,11 +27,16 @@ private abbrev bernoulliFlip (k : ℕ) : BernoulliCoin →L[ℂ] BernoulliCoin :
   ((updateLinearIsometryEquiv
     ((symmDiff_left_involutive ({k} : Finset ℕ)).toPerm _)).toLinearIsometry).toContinuousLinearMap
 
+private theorem bernoulliFlip_apply (k : ℕ) (φ : BernoulliCoin) (σ : Finset ℕ) :
+    bernoulliFlip k φ σ = φ (symmDiff σ {k}) := by
+  exact updateLinearIsometryEquiv_apply
+    ((symmDiff_left_involutive ({k} : Finset ℕ)).toPerm _) φ σ
+
 private theorem bernoulliCreation_add_annihilation (k : ℕ) :
     creation k + annihilation k = bernoulliFlip k := by
   classical
   ext φ σ
-  simp only [ContinuousLinearMap.add_apply, lp.coeFn_add, Pi.add_apply]
+  simp only [add_apply, lp.coeFn_add, Pi.add_apply]
   change
     bernoulliMask {τ : Finset ℕ | k ∈ τ} (bernoulliFlip k φ) σ +
       bernoulliMask {τ : Finset ℕ | k ∉ τ} (bernoulliFlip k φ) σ =
@@ -38,13 +45,14 @@ private theorem bernoulliCreation_add_annihilation (k : ℕ) :
   exact Set.indicator_self_add_compl_apply {τ : Finset ℕ | k ∈ τ} (bernoulliFlip k φ) σ
 
 theorem wishpool_solution : wishpool_target_prop := by
-  unfold wishpool_target_prop
+  dsimp only [wishpool_target_prop]
   intro φ hφ
   refine ⟨walk φ, ?_, ?_, ?_⟩
   · intro x
     rfl
   · intro n x σ
     change (R n (walk φ n (x - 1)) + L n (walk φ n (x + 1))) σ = _
-    rw [R, L, bernoulliCreation_add_annihilation] <;> rfl
-  · intro f
-    exact result φ hφ f
+    simp only [R, L, bernoulliCreation_add_annihilation, add_apply, sub_apply, smul_apply,
+      ContinuousLinearMap.id_apply, lp.coeFn_add, lp.coeFn_sub, lp.coeFn_smul,
+      Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, bernoulliFlip_apply]
+  · exact result φ hφ
